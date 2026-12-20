@@ -1,0 +1,48 @@
+{
+  "schemes": [
+    {
+      "scheme_slug": "soil-health-card-scheme",
+      "official_name": "Soil Health Card (SHC) Scheme",
+      "display_name": "Soil Health Card",
+      "government_type": "central",
+      "implementing_department": "Ministry of Agriculture & Farmers Welfare",
+      "state_codes": ["ALL"],
+      "categories": ["soil_seeds"],
+      "short_description": "Periodic soil nutrient testing and fertilizer recommendation cards issued to farmers every two years.",
+      "detailed_description": "Provides crop-wise soil nutrient status and recommended dosage of fertilizers and micronutrients through Soil Health Card laboratories and Rythu Bharosa Kendras.",
+      "benefits": [
+        {
+          "benefit_type": "service",
+          "amount_min": 0,
+          "amount_max": 0,
+          "currency": "INR",
+          "frequency": "biennial",
+          "description_en": "Free soil sample testing and crop-wise fertilizer advisory card"
+        }
+      ],
+      "eligibility_clauses": [
+        {
+          "rule_key": "farmer_cultivator",
+          "description_en": "All farmers owning or cultivating agricultural land.",
+          "is_mandatory": true
+        }
+      ],
+      "required_documents": [
+        {"doc_code": "aadhaar", "name_en": "Aadhaar Card", "is_mandatory": true},
+        {"doc_code": "land_record", "name_en": "Land Record / Survey Number", "is_mandatory": true}
+      ],
+      "application_method": "Through local Agriculture Officer or RBK",
+      "application_url": "https://soilhealth.dac.gov.in",
+      "guidelines_url": "https://directory.apisetu.gov.in/api-collection/myscheme",
+      "official_links": [
+        "https://directory.apisetu.gov.in/api-collection/myscheme",
+        "https://soilhealth.dac.gov.in"
+      ],
+      "application_status": "continuous",
+      "source_publication_date": "2026-10-20",
+      "effective_date": "2026-10-20",
+      "reliability_tier": 1,
+      "confidence_score": 0.96
+    }
+  ]
+}

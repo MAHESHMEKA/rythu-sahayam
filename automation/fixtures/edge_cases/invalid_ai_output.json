@@ -1,0 +1,10 @@
+{
+  "official_name": "Fabricated AI Test Scheme",
+  "government_type": "central",
+  "implementing_department": "Ministry of Agriculture",
+  "short_description": "Test invalid AI output with fabricated date and bad URL.",
+  "source_publication_date": "2099-05-01",
+  "application_status": "applications_open",
+  "official_links": ["ftp://invalid-scheme.local/file"],
+  "confidence_score": 1.8
+}

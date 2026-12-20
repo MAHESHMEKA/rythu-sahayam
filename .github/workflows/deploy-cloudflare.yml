@@ -1,0 +1,86 @@
+name: Deploy Frontend to Cloudflare Pages
+
+# ==============================================================================
+# Deployment Options Note:
+#   Option 1 (This Workflow): Builds `dist/` in GitHub Actions and deploys via
+#     `cloudflare/wrangler-action@v3` using repository secrets
+#     `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+#   Option 2 (Native Cloudflare Pages Git Integration): Connect this GitHub repo
+#     directly in Cloudflare Dashboard -> Workers & Pages -> Create -> Pages.
+#     Build command: `npm run build` | Output directory: `dist` | NODE_VERSION=22.
+#     If you enable Option 2, disable this workflow (or omit Cloudflare secrets)
+#     to avoid running duplicate deployments on every push to `main`.
+# ==============================================================================
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      app_mode:
+        description: "Frontend mode (production or demo)"
+        required: false
+        default: "production"
+        type: choice
+        options:
+          - production
+          - demo
+
+permissions:
+  contents: read
+  deployments: write
+
+concurrency:
+  group: deploy-cloudflare-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    name: Build & Deploy to Cloudflare Pages
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify lint and TypeScript before build
+        run: |
+          npm run lint
+          npm run typecheck
+
+      - name: Build production bundle
+        env:
+          VITE_APP_MODE: ${{ inputs.app_mode || vars.VITE_APP_MODE || 'production' }}
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_ENABLE_GOOGLE_AUTH: ${{ vars.VITE_ENABLE_GOOGLE_AUTH || 'false' }}
+        run: npm run build
+
+      - name: Check Cloudflare deployment secrets
+        id: cf_check
+        env:
+          HAS_CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+          HAS_CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+        run: |
+          if [ "$HAS_CF_TOKEN" = "true" ] && [ "$HAS_CF_ACCOUNT" = "true" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID secret is not set. Skipping Wrangler upload (configure secrets or use native Cloudflare Pages Git integration)."
+          fi
+
+      - name: Deploy dist/ to Cloudflare Pages
+        if: steps.cf_check.outputs.configured == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=${{ vars.CLOUDFLARE_PAGES_PROJECT || 'rythu-sahayam' }}

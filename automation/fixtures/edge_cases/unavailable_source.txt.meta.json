@@ -1,0 +1,8 @@
+{
+  "external_id": "unavailable-sim",
+  "source_url": "https://egazette.gov.in/outage",
+  "title": "Simulated Outage",
+  "http_status": 503,
+  "simulate_outcome": "unavailable",
+  "error_message": "HTTP 503 Service Unavailable during scheduled maintenance"
+}

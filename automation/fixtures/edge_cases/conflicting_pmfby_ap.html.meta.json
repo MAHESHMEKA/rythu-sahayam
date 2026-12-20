@@ -1,0 +1,12 @@
+{
+  "external_id": "conflicting-ap-pmfby",
+  "source_url": "https://apagriculture.vassarlabs.com/pmfby-notice",
+  "scheme_slug": "pmfby",
+  "official_name": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+  "display_name": "PMFBY Crop Insurance",
+  "government_type": "central",
+  "published_at": "2026-12-12",
+  "effective_date": "2026-12-12",
+  "application_status": "temporarily_suspended",
+  "http_status": 200
+}

@@ -1,0 +1,14 @@
+{
+  "external_id": "ap-egazette-drip-2026-12",
+  "source_url": "https://apegazette.cgg.gov.in",
+  "scheme_slug": "ap-micro-irrigation-drip-subsidy",
+  "official_name": "AP Micro Irrigation Project (APMIP) Drip & Sprinkler Subsidy",
+  "display_name": "AP Drip & Sprinkler Irrigation Subsidy",
+  "government_type": "state",
+  "state_codes": ["AP"],
+  "categories": ["irrigation", "subsidies"],
+  "published_at": "2026-12-08",
+  "effective_date": "2026-12-08",
+  "application_status": "applications_open",
+  "http_status": 200
+}

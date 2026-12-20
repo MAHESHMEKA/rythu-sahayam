@@ -1,0 +1,16 @@
+{
+  "external_id": "central-agri-pmfby-rabi-2026",
+  "source_url": "https://agriwelfare.gov.in/en/Major",
+  "scheme_slug": "pmfby",
+  "official_name": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+  "display_name": "PMFBY Crop Insurance",
+  "government_type": "central",
+  "categories": ["crop_insurance", "disaster_relief"],
+  "crop_applicability": ["paddy", "cotton", "groundnut", "maize", "chilli"],
+  "published_at": "2026-12-01",
+  "effective_date": "2026-12-01",
+  "application_start_date": "2026-11-15",
+  "application_deadline": "2026-12-31",
+  "application_status": "applications_open",
+  "http_status": 200
+}

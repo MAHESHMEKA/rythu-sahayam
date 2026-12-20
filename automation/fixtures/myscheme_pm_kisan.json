@@ -1,0 +1,55 @@
+{
+  "schemes": [
+    {
+      "scheme_slug": "pm-kisan",
+      "official_name": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+      "display_name": "PM-KISAN Income Support",
+      "government_type": "central",
+      "implementing_department": "Department of Agriculture and Farmers Welfare, Ministry of Agriculture & Farmers Welfare",
+      "state_codes": ["ALL"],
+      "categories": ["income_support"],
+      "crop_applicability": ["all_crops"],
+      "short_description": "Direct income support of Rs. 6,000 per year to eligible landholding farmer families across India via Direct Benefit Transfer.",
+      "detailed_description": "Under PM-KISAN, eligible landholding farmer families receive Rs. 6,000 per year in three equal installments of Rs. 2,000 every four months through Direct Benefit Transfer (DBT) into Aadhaar-seeded bank accounts. Farmers must complete e-KYC via the official portal or CSC.",
+      "benefits": [
+        {
+          "benefit_type": "cash_transfer",
+          "amount_min": 6000,
+          "amount_max": 6000,
+          "currency": "INR",
+          "frequency": "annual",
+          "description_en": "Rs. 6,000 per year in three equal installments of Rs. 2,000 via Direct Benefit Transfer"
+        }
+      ],
+      "eligibility_clauses": [
+        {
+          "rule_key": "landholding_family",
+          "description_en": "All cultivable landholding farmer families subject to exclusion criteria.",
+          "is_mandatory": true
+        },
+        {
+          "rule_key": "ekyc_required",
+          "description_en": "Mandatory e-KYC verification completed by beneficiary.",
+          "is_mandatory": true
+        }
+      ],
+      "required_documents": [
+        {"doc_code": "aadhaar", "name_en": "Aadhaar Card for e-KYC", "is_mandatory": true},
+        {"doc_code": "land_record", "name_en": "ROR-1B / Pattadar Passbook land ownership record", "is_mandatory": true},
+        {"doc_code": "bank_account", "name_en": "Aadhaar-seeded Bank Account", "is_mandatory": true}
+      ],
+      "application_method": "Online via pmkisan.gov.in or Rythu Bharosa Kendra (RBK) / CSC",
+      "application_url": "https://pmkisan.gov.in",
+      "guidelines_url": "https://www.myscheme.gov.in/schemes/pm-kisan",
+      "official_links": [
+        "https://pmkisan.gov.in",
+        "https://www.myscheme.gov.in/schemes/pm-kisan"
+      ],
+      "application_status": "continuous",
+      "source_publication_date": "2026-11-15",
+      "effective_date": "2026-11-15",
+      "reliability_tier": 1,
+      "confidence_score": 0.98
+    }
+  ]
+}

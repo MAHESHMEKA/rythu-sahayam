@@ -1,0 +1,71 @@
+name: Periodic Production & Supabase Health Check
+
+on:
+  schedule:
+    # Runs every 12 hours (00:00 and 12:00 UTC)
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+    inputs:
+      production_url:
+        description: "Optional override URL for the deployed Cloudflare Pages frontend"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: health-check
+  cancel-in-progress: true
+
+jobs:
+  health-check:
+    name: Verify Frontend & Supabase Health Endpoints
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check production frontend URL (if configured)
+        env:
+          TARGET_URL: ${{ inputs.production_url || vars.PRODUCTION_URL }}
+        run: |
+          if [ -z "$TARGET_URL" ]; then
+            echo "::notice::PRODUCTION_URL repository variable is not set; skipping live frontend URL check."
+            exit 0
+          fi
+          STATUS_CODE=$(curl -sS -o /tmp/frontend.html -w "%{http_code}" --max-time 20 "$TARGET_URL")
+          echo "Frontend HTTP status: $STATUS_CODE"
+          if [ "$STATUS_CODE" -lt 200 ] || [ "$STATUS_CODE" -ge 400 ]; then
+            echo "::error::Production frontend health check returned HTTP $STATUS_CODE"
+            exit 1
+          fi
+          grep -qi "Rythu Sahayam" /tmp/frontend.html
+
+      - name: Check Supabase /functions/v1/health endpoint (if configured)
+        env:
+          HAS_SUPABASE_URL: ${{ secrets.SUPABASE_URL != '' || secrets.VITE_SUPABASE_URL != '' }}
+          SUPABASE_BASE_URL: ${{ secrets.SUPABASE_URL || secrets.VITE_SUPABASE_URL }}
+          SUPABASE_PUB_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          if [ "$HAS_SUPABASE_URL" != "true" ]; then
+            echo "::notice::SUPABASE_URL / VITE_SUPABASE_URL secret is not set; skipping Supabase Edge health check."
+            exit 0
+          fi
+          BASE_CLEAN="${SUPABASE_BASE_URL%/}"
+          if [ -n "$SUPABASE_PUB_KEY" ]; then
+            HTTP_CODE=$(curl -sS -o /tmp/health.json -w "%{http_code}" --max-time 20 -H "apikey: $SUPABASE_PUB_KEY" "${BASE_CLEAN}/functions/v1/health")
+          else
+            HTTP_CODE=$(curl -sS -o /tmp/health.json -w "%{http_code}" --max-time 20 "${BASE_CLEAN}/functions/v1/health")
+          fi
+          echo "Supabase health endpoint HTTP status: $HTTP_CODE"
+          if [ "$HTTP_CODE" -ne 200 ]; then
+            echo "::error::Supabase health endpoint check failed with HTTP $HTTP_CODE"
+            exit 1
+          fi
+          python3 -c '
+          import json
+          with open("/tmp/health.json", "r", encoding="utf-8") as fh:
+              data = json.load(fh)
+          status = data.get("status")
+          print(f"Health status={status} latency_ms={data.get(\"latency_ms\")}")
+          assert status == "healthy", f"Unexpected health status: {status}"
+          '

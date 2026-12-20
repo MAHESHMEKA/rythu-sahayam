@@ -1,0 +1,96 @@
+/* ==========================================================================
+   Rythu Sahayam (రైతు సహాయం) — Design Tokens
+   Matched to Google Stitch UI Identity + WCAG 2.2 AA Contrast Compliance
+   ========================================================================== */
+
+:root {
+  /* Brand Colors */
+  --color-green-950: #092e16;
+  --color-green-900: #0e4d24;
+  --color-green-800: #14532d;
+  --color-green-700: #166534;
+  --color-green-600: #15803d;
+  --color-green-100: #dcfce7;
+  --color-green-50: #eefbf3;
+
+  /* Golden Amber Accent */
+  --color-amber-600: #c2850c;
+  --color-amber-500: #e6a817;
+  --color-amber-400: #f2b705;
+  --color-amber-100: #fef3c7;
+  --color-amber-50: #fffbeb;
+
+  /* Emergency / Crop Loss Warm Cream & Burnt Amber */
+  --color-emergency-cream: #fcefb4;
+  --color-emergency-cream-soft: #fdf6d3;
+  --color-emergency-amber: #9a4d06;
+  --color-emergency-amber-hover: #7c3c04;
+  --color-emergency-badge-bg: #a35208;
+
+  /* Surfaces & Backgrounds */
+  --color-bg-canvas: #fbf9f5;
+  --color-bg-surface: #ffffff;
+  --color-bg-subtle: #f5f1e8;
+  --color-bg-pill-neutral: #efeae0;
+  --color-bg-footer: #1c241e;
+
+  /* Text Hierarchy (WCAG 2.2 AA verified on #FFFFFF and #FBF9F5) */
+  --color-text-primary: #161e18;
+  --color-text-secondary: #434e46;
+  --color-text-muted: #59645c;
+  --color-text-inverse: #ffffff;
+  --color-text-footer: #d5dcd7;
+  --color-text-footer-muted: #a3afa7;
+
+  /* Borders & Dividers */
+  --color-border: #e5e0d5;
+  --color-border-strong: #cfc8b8;
+  --color-border-focus: #0e4d24;
+
+  /* Semantic Status Colors */
+  --color-status-open-bg: #dcfce7;
+  --color-status-open-text: #14532d;
+  --color-status-warning-bg: #fef3c7;
+  --color-status-warning-text: #854d0e;
+  --color-status-danger-bg: #fee2e2;
+  --color-status-danger-text: #991b1b;
+  --color-status-info-bg: #e0f2fe;
+  --color-status-info-text: #075985;
+  --color-status-neutral-bg: #f1efe9;
+  --color-status-neutral-text: #3f4741;
+
+  /* Typography */
+  --font-sans: 'Inter', 'Noto Sans Telugu', 'Noto Sans Devanagari', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', 'Noto Sans Telugu', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.25rem;      /* 20px */
+  --text-2xl: 1.5rem;      /* 24px */
+  --text-3xl: 1.875rem;    /* 30px */
+  --text-4xl: 2.25rem;     /* 36px */
+  --text-5xl: 3rem;        /* 48px */
+
+  /* Spacing & Layout */
+  --container-max: 1200px;
+  --touch-target-min: 44px;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-pill: 9999px;
+
+  /* Elevation / Shadows */
+  --shadow-xs: 0 1px 2px rgba(22, 30, 24, 0.05);
+  --shadow-sm: 0 2px 6px rgba(22, 30, 24, 0.06);
+  --shadow-md: 0 6px 18px rgba(22, 30, 24, 0.08);
+  --shadow-lg: 0 14px 32px rgba(22, 30, 24, 0.12);
+
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.2, 0, 0, 1);
+  --transition-base: 220ms cubic-bezier(0.2, 0, 0, 1);
+}

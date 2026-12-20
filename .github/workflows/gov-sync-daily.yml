@@ -1,0 +1,103 @@
+name: Daily Government Scheme Sync
+
+on:
+  schedule:
+    # Runs daily at 02:00 UTC (07:30 IST)
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+    inputs:
+      sync_mode:
+        description: "Sync execution mode (auto uses live-sync if Supabase secrets exist, else dry-run)"
+        required: false
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - live-sync
+          - dry-run
+      use_fixtures:
+        description: "Run dry-run against offline fixtures (only applies in dry-run mode)"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gov-sync-daily
+  cancel-in-progress: false
+
+jobs:
+  government-scheme-sync:
+    name: Run Government Scheme Intelligence Sync
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: automation/requirements.txt
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r automation/requirements.txt
+
+      - name: Determine sync mode from inputs and configured secrets
+        id: mode_check
+        env:
+          REQUESTED_MODE: ${{ inputs.sync_mode || 'auto' }}
+          USE_FIXTURES: ${{ inputs.use_fixtures || false }}
+          HAS_SUPABASE_URL: ${{ secrets.SUPABASE_URL != '' }}
+          HAS_SUPABASE_SECRET: ${{ secrets.SUPABASE_SECRET_KEY != '' }}
+        run: |
+          if [ "$REQUESTED_MODE" = "live-sync" ]; then
+            if [ "$HAS_SUPABASE_URL" != "true" ] || [ "$HAS_SUPABASE_SECRET" != "true" ]; then
+              echo "::error::live-sync requested, but SUPABASE_URL or SUPABASE_SECRET_KEY secret is missing."
+              exit 1
+            fi
+            echo "cli_args=--live-sync --write-reports" >> "$GITHUB_OUTPUT"
+          elif [ "$REQUESTED_MODE" = "dry-run" ]; then
+            if [ "$USE_FIXTURES" = "true" ]; then
+              echo "cli_args=--dry-run --fixtures --write-reports" >> "$GITHUB_OUTPUT"
+            else
+              echo "cli_args=--dry-run --write-reports" >> "$GITHUB_OUTPUT"
+            fi
+          else
+            if [ "$HAS_SUPABASE_URL" = "true" ] && [ "$HAS_SUPABASE_SECRET" = "true" ]; then
+              echo "cli_args=--live-sync --write-reports" >> "$GITHUB_OUTPUT"
+            else
+              echo "::notice::SUPABASE_URL / SUPABASE_SECRET_KEY secrets not configured; falling back to dry-run with fixtures."
+              echo "cli_args=--dry-run --fixtures --write-reports" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+
+      - name: Execute scheme intelligence pipeline
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          API_SETU_API_KEY: ${{ secrets.API_SETU_API_KEY }}
+          API_SETU_CLIENT_ID: ${{ secrets.API_SETU_CLIENT_ID }}
+          MYSCHEME_API_KEY: ${{ secrets.MYSCHEME_API_KEY }}
+          AI_PROVIDER: ${{ vars.AI_PROVIDER }}
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          AI_MODEL: ${{ vars.AI_MODEL }}
+        run: |
+          mkdir -p automation/reports
+          python -m automation.cli ${{ steps.mode_check.outputs.cli_args }}
+
+      - name: Upload sanitized sync report artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gov-sync-report-${{ github.run_number }}
+          path: |
+            automation/reports/*.json
+            automation/reports/*.md
+          if-no-files-found: warn
+          retention-days: 14

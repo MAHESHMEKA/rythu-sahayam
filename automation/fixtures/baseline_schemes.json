@@ -1,0 +1,98 @@
+{
+  "pm-kisan": {
+    "title": "PM-KISAN Income Support",
+    "official_name": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+    "description": "Under PM-KISAN, eligible landholding farmer families receive Rs. 6,000 per year in three equal installments of Rs. 2,000 every four months through Direct Benefit Transfer (DBT) into Aadhaar-seeded bank accounts. Farmers must complete e-KYC via the official portal.",
+    "benefits": [
+      {
+        "benefit_type": "cash_transfer",
+        "amount_min": 6000,
+        "amount_max": 6000,
+        "currency": "INR",
+        "frequency": "annual",
+        "description_en": "Rs. 6,000 per year in three equal installments of Rs. 2,000 via Direct Benefit Transfer"
+      }
+    ],
+    "eligibility": [
+      {
+        "rule_key": "landholding_family",
+        "description_en": "All cultivable landholding farmer families subject to exclusion criteria.",
+        "is_mandatory": true
+      },
+      {
+        "rule_key": "ekyc_required",
+        "description_en": "Mandatory e-KYC verification completed by beneficiary.",
+        "is_mandatory": true
+      }
+    ],
+    "documents": [
+      {"doc_code": "aadhaar", "name_en": "Aadhaar Card for e-KYC", "is_mandatory": true},
+      {"doc_code": "land_record", "name_en": "ROR-1B / Pattadar Passbook land ownership record", "is_mandatory": true},
+      {"doc_code": "bank_account", "name_en": "Aadhaar-seeded Bank Account", "is_mandatory": true}
+    ],
+    "dates": {
+      "application_start_date": null,
+      "application_deadline": null,
+      "effective_date": "2026-11-15"
+    },
+    "application_status": "continuous",
+    "official_links": [
+      "https://pmkisan.gov.in",
+      "https://www.myscheme.gov.in/schemes/pm-kisan"
+    ],
+    "timestamps": {
+      "last_checked_at": "2026-12-01T00:00:00Z",
+      "last_fetched_at": "2026-12-01T00:00:00Z",
+      "last_verified_at": "2026-12-01T00:00:00Z",
+      "last_content_updated_at": "2026-11-15T00:00:00Z"
+    }
+  },
+  "pmfby": {
+    "title": "PMFBY Crop Insurance",
+    "official_name": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+    "description": "Crop insurance scheme for notified crops.",
+    "benefits": [
+      {
+        "benefit_type": "financial_assistance",
+        "amount_min": 40000,
+        "amount_max": 40000,
+        "currency": "INR",
+        "frequency": "seasonal",
+        "description_en": "Rs. 40,000 per hectare insured sum cover."
+      }
+    ],
+    "eligibility": [],
+    "documents": [],
+    "dates": {
+      "application_start_date": "2026-11-15",
+      "application_deadline": "2026-12-15",
+      "effective_date": "2026-11-15"
+    },
+    "application_status": "applications_open",
+    "official_links": ["https://pmfby.gov.in", "https://agriwelfare.gov.in/en/Major"]
+  },
+  "annadata-sukhibhava": {
+    "title": "Annadata Sukhibhava",
+    "official_name": "Annadata Sukhibhava",
+    "description": "Earlier AP state farmer support scheme.",
+    "benefits": [
+      {
+        "benefit_type": "cash_transfer",
+        "amount_min": 13500,
+        "amount_max": 13500,
+        "currency": "INR",
+        "frequency": "annual",
+        "description_en": "Rs. 13,500 per year"
+      }
+    ],
+    "eligibility": [],
+    "documents": [],
+    "dates": {
+      "application_start_date": null,
+      "application_deadline": null,
+      "effective_date": "2026-01-01"
+    },
+    "application_status": "applications_open",
+    "official_links": ["https://apagriculture.vassarlabs.com"]
+  }
+}

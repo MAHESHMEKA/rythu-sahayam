@@ -1,0 +1,7 @@
+{
+  "external_id": "captcha-gate-sim",
+  "source_url": "https://apegazette.cgg.gov.in/protected",
+  "title": "Simulated CAPTCHA Gate",
+  "http_status": 403,
+  "simulate_outcome": "blocked_by_access_control"
+}

@@ -1,0 +1,14 @@
+{
+  "external_id": "ap-agri-annadata-2026-12",
+  "source_url": "https://apagriculture.vassarlabs.com",
+  "scheme_slug": "annadata-sukhibhava",
+  "official_name": "Annadata Sukhibhava",
+  "display_name": "Annadata Sukhibhava",
+  "government_type": "joint",
+  "state_codes": ["AP"],
+  "categories": ["income_support"],
+  "published_at": "2026-12-05",
+  "effective_date": "2026-12-05",
+  "application_status": "applications_open",
+  "http_status": 200
+}
